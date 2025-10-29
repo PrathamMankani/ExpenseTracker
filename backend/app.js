@@ -16,10 +16,11 @@ const port = process.env.PORT;
 
 connectDB();
 
+// ✅ Allow local frontend (localhost:3000) to access backend
 const allowedOrigins = [
   "https://main.d1sj7cd70hlter.amplifyapp.com",
   "https://expense-tracker-app-three-beryl.vercel.app",
-  // add more origins as needed
+  "http://localhost:3000" // added for local development
 ];
 
 // Middleware
@@ -37,7 +38,7 @@ app.use(morgan("dev"));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
-// Router
+// Routes
 app.use("/api/v1", transactionRoutes);
 app.use("/api/auth", userRoutes);
 
@@ -46,5 +47,5 @@ app.get("/", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Server is listening on http://localhost:${port}`);
+  console.log(`✅ Server is listening on http://localhost:${port}`);
 });
